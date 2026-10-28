@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" style="color-scheme:dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Adrián Morales Alfonso — Portfolio</title>
   <meta name="description" content="Portfolio de Adrián Morales Alfonso, Ingeniero Electrónico, Robótico y Mecatrónico. Proyectos de embedded systems, hardware, automatización e IA." />
+  <meta name="theme-color" content="#0d1117" />
   <!-- Favicon: microchip inline en SVG (sin archivo externo) -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230d1117'/><path d='M11 5v4M16 5v4M21 5v4M11 23v4M16 23v4M21 23v4M5 11h4M5 16h4M5 21h4M23 11h4M23 16h4M23 21h4' stroke='%2358a6ff' stroke-width='2' stroke-linecap='round'/><rect x='9' y='9' width='14' height='14' rx='2' fill='%23161b22' stroke='%2358a6ff' stroke-width='2'/><circle cx='16' cy='16' r='2.5' fill='%233fb950'/></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -155,7 +156,7 @@
       font-size: 14px;
       font-weight: 500;
       cursor: pointer;
-      transition: all var(--transition);
+      transition: color var(--transition), background-color var(--transition), border-color var(--transition), transform var(--transition), box-shadow var(--transition);
       border: 1px solid transparent;
     }
     .btn-primary { background: var(--accent); color: #0d1117; }
@@ -196,7 +197,7 @@
       padding: 6px 14px;
       border-radius: var(--radius);
       border: 1px solid var(--border);
-      transition: all var(--transition);
+      transition: color var(--transition), background-color var(--transition), border-color var(--transition), transform var(--transition), box-shadow var(--transition);
     }
     .social-link:hover { border-color: var(--accent); color: var(--accent); }
 
@@ -292,7 +293,7 @@
       background: transparent;
       color: var(--text-muted);
       cursor: pointer;
-      transition: all var(--transition);
+      transition: color var(--transition), background-color var(--transition), border-color var(--transition), transform var(--transition), box-shadow var(--transition);
     }
     .filter-btn:hover, .filter-btn.active {
       background: var(--accent);
@@ -312,7 +313,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      transition: all var(--transition);
+      transition: color var(--transition), background-color var(--transition), border-color var(--transition), transform var(--transition), box-shadow var(--transition);
     }
     .project-card:hover {
       border-color: var(--accent-dim);
@@ -457,7 +458,7 @@
       padding: 14px 20px;
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      transition: all var(--transition);
+      transition: color var(--transition), background-color var(--transition), border-color var(--transition), transform var(--transition), box-shadow var(--transition);
     }
     .contact-item:hover { border-color: var(--accent); background: var(--bg-hover); }
     .contact-item-icon { font-size: 20px; flex-shrink: 0; }
@@ -496,7 +497,6 @@
       #hero { padding-top: 100px; }
     }
     @media (max-width: 480px) {
-      .nav-links { display: none; }
       .projects-grid { grid-template-columns: 1fr; }
       .certs-grid { grid-template-columns: 1fr; }
     }
@@ -747,7 +747,7 @@
     /* tags shimmer-in */
     .tag, .project-tag {
       position: relative;
-      transition: all 0.25s cubic-bezier(.2,.8,.2,1);
+      transition: opacity 0.25s cubic-bezier(.2,.8,.2,1), transform 0.25s cubic-bezier(.2,.8,.2,1), border-color 0.25s cubic-bezier(.2,.8,.2,1), box-shadow 0.25s cubic-bezier(.2,.8,.2,1);
     }
     .tag:hover, .project-tag:hover {
       background: rgba(88,166,255,0.18);
@@ -840,7 +840,7 @@
     }
 
     /* ---- Cert card hover ---- */
-    .cert-card { transition: all 0.3s cubic-bezier(.2,.8,.2,1); }
+    .cert-card { transition: border-color 0.3s cubic-bezier(.2,.8,.2,1), background-color 0.3s cubic-bezier(.2,.8,.2,1), transform 0.3s cubic-bezier(.2,.8,.2,1), box-shadow 0.3s cubic-bezier(.2,.8,.2,1); }
     .cert-card:hover {
       transform: translateY(-3px);
       box-shadow: 0 6px 20px rgba(0,0,0,0.3);
@@ -1111,6 +1111,35 @@
       .comp-frame { display: none; }
     }
 
+    .skip-link {
+      position: fixed; top: 12px; left: 12px; z-index: 1000;
+      padding: 10px 14px; color: var(--bg); background: var(--green);
+      font: 600 14px 'JetBrains Mono', monospace; transform: translateY(-160%);
+      transition: transform 160ms ease;
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    :focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }
+    a, button { touch-action: manipulation; -webkit-tap-highlight-color: rgba(88, 166, 255, 0.24); }
+    h1, h2 { text-wrap: balance; }
+    html { scroll-padding-top: 76px; }
+    section { scroll-margin-top: 76px; }
+    @media (max-width: 768px) {
+      #hero .container, .hero-inner, .hero-text { width: 100%; min-width: 0; max-width: 100%; }
+      #hero .container { flex: 1 1 auto; width: 100vw; }
+      #hero { padding-top: 156px; }
+      .hero-bio { width: calc(100vw - 48px); max-width: calc(100vw - 48px); white-space: normal; }
+      .hero-bio { overflow-wrap: anywhere; }
+      nav .inner { height: auto; min-height: 56px; flex-wrap: wrap; padding-block: 8px; }
+      .nav-links { display: flex; width: 100%; min-width: 0; margin: 0; padding: 0; flex-wrap: wrap; gap: 4px 12px; overflow: visible; }
+      .nav-links a { display: inline-flex; min-height: 40px; align-items: center; }
+      html { scroll-padding-top: 124px; }
+      section { scroll-margin-top: 116px; }
+    }
+
     /* ---- Respect reduced motion ---- */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -1125,16 +1154,18 @@
 </head>
 <body>
 
+  <a class="skip-link" href="#main-content">Saltar al contenido</a>
+
   <!-- ===================== BOOT OVERLAY ===================== -->
-  <div class="boot-overlay" id="boot">
+  <div class="boot-overlay" id="boot" aria-hidden="true">
     <div class="boot-inner" id="boot-inner"></div>
   </div>
 
   <!-- ===================== SCROLL PROGRESS ===================== -->
-  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <!-- ===================== NAV ===================== -->
-  <nav>
+  <nav aria-label="Navegación principal">
     <div class="inner">
       <span class="nav-logo">adrianmorales:~$</span>
       <span class="nav-version"><span class="v-dot"></span>v1.0.0</span>
@@ -1149,10 +1180,11 @@
     </div>
   </nav>
 
+  <main id="main-content">
   <!-- ===================== HERO ===================== -->
   <section id="hero">
     <div class="arm-stage" aria-hidden="true">
-      <svg class="arm-svg" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMin meet">
+      <svg aria-hidden="true" focusable="false" class="arm-svg" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMin meet">
         <!-- CEILING MOUNT (static), placed in the top-right corner above the avatar -->
         <rect class="arm-mount"   x="830" y="0"  width="140" height="22" rx="2"/>
         <rect class="arm-mount-2" x="866" y="22" width="68"  height="16" rx="2"/>
@@ -1227,16 +1259,18 @@
     <div class="container">
       <div class="hero-inner">
         <div class="hero-text">
-          <p class="hero-eyebrow" data-full="// Hola, soy"></p>
+          <p class="hero-eyebrow" data-full="// Hola, soy" aria-hidden="true">// Hola, soy</p>
+          <span class="visually-hidden">Hola, soy</span>
           <h1 class="hero-name" data-text="Adrián Morales Alfonso">Adrián Morales<br>Alfonso</h1>
-          <p class="hero-title" data-full="Ingeniero Electrónico, Robótico y Mecatrónico">Ingeniero Electrónico, Robótico y Mecatrónico</p>
+          <p class="hero-title" data-full="Ingeniero Electrónico, Robótico y Mecatrónico" aria-hidden="true">Ingeniero Electrónico, Robótico y Mecatrónico</p>
+          <p class="visually-hidden">Ingeniero Electrónico, Robótico y Mecatrónico</p>
           <p class="hero-bio">
             Ingeniero electrónico, robótico y mecatrónico, actualmente cursando el Máster en Ingeniería
             Electrónica, Robótica y Automática. Combino experiencia en ingeniería eléctrica con
             proyectos de robótica, sistemas embebidos y automatización.
           </p>
           <div class="hero-meta">
-            <span class="hero-meta-item"><span class="status-dot"></span><span class="status-label">STATUS:</span>AVAILABLE</span>
+            <span class="hero-meta-item"><span class="status-dot" aria-hidden="true"></span><span class="status-label">ESTADO:</span>Disponible</span>
             <span class="hero-meta-item">📍 Sevilla, España</span>
             <span class="hero-meta-item">🎓 Máster en la Universidad de Sevilla</span>
             <span class="hero-meta-item">🚗 Carnet B y A2 · Vehículo propio</span>
@@ -1246,12 +1280,12 @@
             <a href="CV Adrian Morales Alfonso.pdf" class="btn btn-outline" download>↓ Descargar CV</a>
           </div>
           <div class="social-row">
-            <a href="https://github.com/adrmoralf" class="social-link" target="_blank" rel="noopener">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            <a href="https://github.com/adrmoralf" class="social-link" aria-label="GitHub de Adri?n Morales, abre en una pesta?a nueva" target="_blank" rel="noopener">
+              <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
               adrmoralf
             </a>
-            <a href="https://linkedin.com/in/adrmoralf" class="social-link" target="_blank" rel="noopener">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            <a href="https://linkedin.com/in/adrmoralf" class="social-link" aria-label="LinkedIn de Adri?n Morales, abre en una pesta?a nueva" target="_blank" rel="noopener">
+              <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
               adrmoralf
             </a>
             <a href="mailto:adrmoralf@gmail.com" class="social-link">
@@ -1262,7 +1296,7 @@
 
         <div class="hero-avatar">
           <div class="avatar-ring">
-            <img src="foto.jpg" alt="Adrián Morales Alfonso">
+            <img src="foto.jpg" alt="Retrato de Adrián Morales Alfonso" width="360" height="440" fetchpriority="high" decoding="async">
           </div>
         </div>
       </div>
@@ -1314,7 +1348,7 @@
 
         <div class="skills-grid">
           <div>
-            <p class="skill-group-title"><svg class="skill-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="4,5 1,8 4,11"/><polyline points="12,5 15,8 12,11"/><line x1="10" y1="3" x2="6" y2="13"/></svg>Programación</p>
+            <h3 class="skill-group-title"><svg aria-hidden="true" focusable="false" class="skill-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="4,5 1,8 4,11"/><polyline points="12,5 15,8 12,11"/><line x1="10" y1="3" x2="6" y2="13"/></svg>Programación</h3>
             <div class="tags-row">
               <span class="tag">C</span>
               <span class="tag">C++</span>
@@ -1323,7 +1357,7 @@
             </div>
           </div>
           <div>
-            <p class="skill-group-title"><svg class="skill-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="3" width="10" height="10" rx="1"/><line x1="1" y1="5" x2="3" y2="5"/><line x1="1" y1="8" x2="3" y2="8"/><line x1="1" y1="11" x2="3" y2="11"/><line x1="13" y1="5" x2="15" y2="5"/><line x1="13" y1="8" x2="15" y2="8"/><line x1="13" y1="11" x2="15" y2="11"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/></svg>Plataformas & Sistemas</p>
+            <h3 class="skill-group-title"><svg aria-hidden="true" focusable="false" class="skill-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="3" width="10" height="10" rx="1"/><line x1="1" y1="5" x2="3" y2="5"/><line x1="1" y1="8" x2="3" y2="8"/><line x1="1" y1="11" x2="3" y2="11"/><line x1="13" y1="5" x2="15" y2="5"/><line x1="13" y1="8" x2="15" y2="8"/><line x1="13" y1="11" x2="15" y2="11"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/></svg>Plataformas & Sistemas</h3>
             <div class="tags-row">
               <span class="tag">Microcontroladores</span>
               <span class="tag">FPGAs</span>
@@ -1334,7 +1368,7 @@
             </div>
           </div>
           <div>
-            <p class="skill-group-title"><svg class="skill-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="2.5"/><path d="M8 1 L8 3.5 M8 12.5 L8 15 M1 8 L3.5 8 M12.5 8 L15 8 M3.05 3.05 L4.8 4.8 M11.2 11.2 L12.95 12.95 M3.05 12.95 L4.8 11.2 M11.2 4.8 L12.95 3.05"/></svg>Diseño & Hardware</p>
+            <h3 class="skill-group-title"><svg aria-hidden="true" focusable="false" class="skill-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="2.5"/><path d="M8 1 L8 3.5 M8 12.5 L8 15 M1 8 L3.5 8 M12.5 8 L15 8 M3.05 3.05 L4.8 4.8 M11.2 11.2 L12.95 12.95 M3.05 12.95 L4.8 11.2 M11.2 4.8 L12.95 3.05"/></svg>Diseño & Hardware</h3>
             <div class="tags-row">
               <span class="tag">Diseño 3D</span>
               <span class="tag">PCB (Eagle)</span>
@@ -1344,7 +1378,7 @@
             </div>
           </div>
           <div>
-            <p class="skill-group-title"><svg class="skill-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="1.5" fill="currentColor"/><circle cx="8" cy="8" r="4.5"/><line x1="8" y1="3.5" x2="8" y2="1"/><line x1="8" y1="12.5" x2="8" y2="15"/><line x1="3.5" y1="8" x2="1" y2="8"/><line x1="12.5" y1="8" x2="15" y2="8"/></svg>Software & IA</p>
+            <h3 class="skill-group-title"><svg aria-hidden="true" focusable="false" class="skill-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="1.5" fill="currentColor"/><circle cx="8" cy="8" r="4.5"/><line x1="8" y1="3.5" x2="8" y2="1"/><line x1="8" y1="12.5" x2="8" y2="15"/><line x1="3.5" y1="8" x2="1" y2="8"/><line x1="12.5" y1="8" x2="15" y2="8"/></svg>Software & IA</h3>
             <div class="tags-row">
               <span class="tag">Agentes de IA</span>
               <span class="tag">Sistemas de percepción</span>
@@ -1354,7 +1388,7 @@
             </div>
           </div>
           <div>
-            <p class="skill-group-title"><svg class="skill-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M11 2 L14 5 L9 10 L6 7 Z"/><path d="M6 7 L2 11 L2 14 L5 14 L9 10"/></svg>Herramientas</p>
+            <h3 class="skill-group-title"><svg aria-hidden="true" focusable="false" class="skill-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M11 2 L14 5 L9 10 L6 7 Z"/><path d="M6 7 L2 11 L2 14 L5 14 L9 10"/></svg>Herramientas</h3>
             <div class="tags-row">
               <span class="tag">Matlab</span>
               <span class="tag">VS Code</span>
@@ -1393,27 +1427,28 @@
         </svg>
       </div>
 
-      <div class="projects-filter">
-        <button class="filter-btn active" data-filter="all">Todos</button>
-        <button class="filter-btn" data-filter="embedded">Embebido</button>
-        <button class="filter-btn" data-filter="hardware">Hardware</button>
-        <button class="filter-btn" data-filter="software">Software</button>
-        <button class="filter-btn" data-filter="ia">IA</button>
+      <div class="projects-filter" role="group" aria-label="Filtrar proyectos">
+        <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">Todos</button>
+        <button class="filter-btn" type="button" data-filter="embedded" aria-pressed="false">Embebido</button>
+        <button class="filter-btn" type="button" data-filter="hardware" aria-pressed="false">Hardware</button>
+        <button class="filter-btn" type="button" data-filter="software" aria-pressed="false">Software</button>
+        <button class="filter-btn" type="button" data-filter="ia" aria-pressed="false">IA</button>
       </div>
+      <p class="visually-hidden" id="project-results" aria-live="polite">5 proyectos</p>
 
       <div class="projects-grid">
 
         <!-- FINANZILLO -->
         <div class="project-card" data-category="software ia">
           <div class="project-header">
-            <span class="project-icon">💶</span>
+            <span class="project-icon" aria-hidden="true">💶</span>
             <div class="project-links">
-              <a href="https://github.com/adrmoralf/FinanZillo" class="project-link-icon" title="Ver en GitHub" target="_blank" rel="noopener">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              <a href="https://github.com/adrmoralf/FinanZillo" class="project-link-icon" aria-label="Abrir proyecto en GitHub" title="Ver en GitHub" target="_blank" rel="noopener">
+                <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
               </a>
             </div>
           </div>
-          <p class="project-name">FinanZillo</p>
+          <h3 class="project-name">FinanZillo</h3>
           <p class="project-date">Julio 2026</p>
           <p class="project-desc">
             App autoalojada de finanzas personales: gastos, presupuestos e inversiones con precios
@@ -1428,7 +1463,7 @@
           </div>
           <div class="project-extra-links">
             <a href="https://github.com/adrmoralf/FinanZillo" class="project-extra-link" target="_blank" rel="noopener">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              <svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
               Repositorio GitHub
             </a>
           </div>
@@ -1437,14 +1472,14 @@
         <!-- MONTECARLA -->
         <div class="project-card" data-category="software hardware">
           <div class="project-header">
-            <span class="project-icon">📡</span>
+            <span class="project-icon" aria-hidden="true">📡</span>
             <div class="project-links">
               <a href="https://github.com/adrmoralf/MontecarlaRosbot" class="project-link-icon" title="Ver en GitHub" target="_blank" rel="noopener">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
               </a>
             </div>
           </div>
-          <p class="project-name">Montecarla</p>
+          <h3 class="project-name">Montecarla</h3>
           <p class="project-date">Noviembre 2025 — Junio 2026</p>
           <p class="project-desc">
             Paquete ROS 2 que mejora la localización de robots en interiores fusionando la señal
@@ -1460,7 +1495,7 @@
           </div>
           <div class="project-extra-links">
             <a href="https://github.com/adrmoralf/MontecarlaRosbot" class="project-extra-link" target="_blank" rel="noopener">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              <svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
               Repositorio GitHub
             </a>
           </div>
@@ -1469,14 +1504,14 @@
         <!-- CUBO ADRIK -->
         <div class="project-card" data-category="embedded">
           <div class="project-header">
-            <span class="project-icon">🎲</span>
+            <span class="project-icon" aria-hidden="true">🎲</span>
             <div class="project-links">
               <a href="https://github.com/adrmoralf/CuboAdrik" class="project-link-icon" title="Ver en GitHub" target="_blank" rel="noopener">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
               </a>
             </div>
           </div>
-          <p class="project-name">CuboAdrik</p>
+          <h3 class="project-name">CuboAdrik</h3>
           <p class="project-date">Enero 2025</p>
           <p class="project-desc">
             Cubo de Rubik virtual implementado a partir de un microcontrolador.
@@ -1489,7 +1524,7 @@
           </div>
           <div class="project-extra-links">
             <a href="https://github.com/adrmoralf/CuboAdrik" class="project-extra-link" target="_blank" rel="noopener">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              <svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
               Repositorio GitHub
             </a>
           </div>
@@ -1498,14 +1533,14 @@
         <!-- TAMAGOTCHY KIRBY -->
         <div class="project-card" data-category="embedded">
           <div class="project-header">
-            <span class="project-icon">🎮</span>
+            <span class="project-icon" aria-hidden="true">🎮</span>
             <div class="project-links">
               <a href="https://youtu.be/7awJ7IAxzcc" class="project-link-icon" title="Ver vídeo" target="_blank" rel="noopener">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
               </a>
             </div>
           </div>
-          <p class="project-name">Tamagotchy Kirby</p>
+          <h3 class="project-name">Tamagotchy Kirby</h3>
           <p class="project-date">Abril 2024</p>
           <p class="project-desc">
             Reto de optimización en una placa con escasa memoria. Implementación de un Tamagotchi
@@ -1525,14 +1560,14 @@
         <!-- CASCO IRONMAN -->
         <div class="project-card" data-category="hardware">
           <div class="project-header">
-            <span class="project-icon">🦾</span>
+            <span class="project-icon" aria-hidden="true">🦾</span>
             <div class="project-links">
-              <a href="https://acortar.link/rWyjYm" class="project-link-icon" title="Ver proyecto" target="_blank" rel="noopener">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>
+              <a href="https://acortar.link/rWyjYm" class="project-link-icon" aria-label="Ver proyecto del casco de Iron Man" title="Ver proyecto" target="_blank" rel="noopener">
+                <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>
               </a>
             </div>
           </div>
-          <p class="project-name">Casco de Iron Man</p>
+          <h3 class="project-name">Casco de Iron Man</h3>
           <p class="project-date">Enero 2021</p>
           <p class="project-desc">
             Réplica funcional del casco de Iron Man con mecanismos motorizados controlados
@@ -1577,7 +1612,7 @@
         <!-- ECOINTEGRAL -->
         <div class="timeline-item">
           <p class="timeline-date">Febrero 2026 — Mayo 2026</p>
-          <p class="timeline-role">Técnico de Estudios Técnicos</p>
+          <h3 class="timeline-role">Técnico de Estudios Técnicos</h3>
           <p class="timeline-company">ECOINTEGRAL INGENIERÍA, SL · Sevilla</p>
           <p class="timeline-desc">
             Ingeniería de Transporte y Distribución Eléctrica. Elaboración y análisis de estudios
@@ -1587,14 +1622,14 @@
 
         <div class="timeline-item">
           <p class="timeline-date">Noviembre 2025 — Febrero 2026</p>
-          <p class="timeline-role">Prácticas de Ingeniería de Transporte y Distribución Eléctrica</p>
+          <h3 class="timeline-role">Prácticas de Ingeniería de Transporte y Distribución Eléctrica</h3>
           <p class="timeline-company">ECOINTEGRAL INGENIERÍA, SL · Málaga</p>
         </div>
 
         <!-- B2V -->
         <div class="timeline-item">
           <p class="timeline-date">Mayo 2024</p>
-          <p class="timeline-role">Técnico de Divulgación — Ingeniería y Realidad Aumentada</p>
+          <h3 class="timeline-role">Técnico de Divulgación — Ingeniería y Realidad Aumentada</h3>
           <p class="timeline-company">B2V Arquitectura · Sevilla</p>
           <p class="timeline-desc">
             Presentación de trabajos de ingeniería en stand. Divulgación de proyectos técnicos
@@ -1628,13 +1663,13 @@
         <!-- MÁSTER -->
         <div class="timeline-item">
           <p class="timeline-date">Septiembre 2026 — Actualidad</p>
-          <p class="timeline-role">Máster Universitario en Ingeniería Electrónica, Robótica y Automática</p>
+          <h3 class="timeline-role">Máster Universitario en Ingeniería Electrónica, Robótica y Automática</h3>
           <p class="timeline-company">Universidad de Sevilla</p>
         </div>
 
         <div class="timeline-item">
           <p class="timeline-date">Septiembre 2022 — Junio 2026</p>
-          <p class="timeline-role">Grado en Ingeniería Electrónica, Robótica y Mecatrónica</p>
+          <h3 class="timeline-role">Grado en Ingeniería Electrónica, Robótica y Mecatrónica</h3>
           <p class="timeline-company">Universidad de Sevilla</p>
           <p class="timeline-desc">
             Formación en sistemas embebidos, automatización, robótica, diseño de hardware
@@ -1645,7 +1680,7 @@
 
         <div class="timeline-item">
           <p class="timeline-date">Septiembre 2020 — Mayo 2022</p>
-          <p class="timeline-role">Bachillerato de Ciencias Tecnológico</p>
+          <h3 class="timeline-role">Bachillerato de Ciencias Tecnológico</h3>
           <p class="timeline-company">IES Vicente Aleixandre</p>
         </div>
 
@@ -1676,54 +1711,54 @@
       <div class="certs-grid fade-in">
 
         <div class="cert-card">
-          <span class="cert-icon">🚁</span>
+          <span class="cert-icon" aria-hidden="true">🚁</span>
           <div>
-            <p class="cert-name">Certificado de piloto de drones A1/A3</p>
+            <h3 class="cert-name">Certificado de piloto de drones A1/A3</h3>
             <p class="cert-issuer">AESA — Agencia Estatal de Seguridad Aérea</p>
             <p class="cert-year">Abril 2026</p>
           </div>
         </div>
 
         <div class="cert-card">
-          <span class="cert-icon">🛩️</span>
+          <span class="cert-icon" aria-hidden="true">🛩️</span>
           <div>
-            <p class="cert-name">Certificado de piloto de drones A2</p>
+            <h3 class="cert-name">Certificado de piloto de drones A2</h3>
             <p class="cert-issuer">AESA — Agencia Estatal de Seguridad Aérea</p>
             <p class="cert-year">Abril 2026</p>
           </div>
         </div>
 
         <div class="cert-card">
-          <span class="cert-icon">🤖</span>
+          <span class="cert-icon" aria-hidden="true">🤖</span>
           <div>
-            <p class="cert-name">UPTECH: Training Course on Artificial Intelligence</p>
+            <h3 class="cert-name">UPTECH: Training Course on Artificial Intelligence</h3>
             <p class="cert-issuer">CODEUNITED — EIT Higher Education Initiative</p>
             <p class="cert-year">Febrero 2026</p>
           </div>
         </div>
 
         <div class="cert-card">
-          <span class="cert-icon">📊</span>
+          <span class="cert-icon" aria-hidden="true">📊</span>
           <div>
-            <p class="cert-name">UPTECH: Training Course on Big Data</p>
+            <h3 class="cert-name">UPTECH: Training Course on Big Data</h3>
             <p class="cert-issuer">CODEUNITED — EIT Higher Education Initiative</p>
             <p class="cert-year">Julio 2026</p>
           </div>
         </div>
 
         <div class="cert-card">
-          <span class="cert-icon">🔐</span>
+          <span class="cert-icon" aria-hidden="true">🔐</span>
           <div>
-            <p class="cert-name">UPTECH: Training Course on Cybersecurity</p>
+            <h3 class="cert-name">UPTECH: Training Course on Cybersecurity</h3>
             <p class="cert-issuer">CODEUNITED — EIT Higher Education Initiative</p>
             <p class="cert-year">Julio 2026</p>
           </div>
         </div>
 
         <div class="cert-card">
-          <span class="cert-icon">🌐</span>
+          <span class="cert-icon" aria-hidden="true">🌐</span>
           <div>
-            <p class="cert-name">UPTECH: Training Course on Internet of Things</p>
+            <h3 class="cert-name">UPTECH: Training Course on Internet of Things</h3>
             <p class="cert-issuer">CODEUNITED — EIT Higher Education Initiative</p>
           </div>
         </div>
@@ -1764,7 +1799,7 @@
 
           <a href="https://github.com/adrmoralf" class="contact-item" target="_blank" rel="noopener">
             <span class="contact-item-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
             </span>
             <div>
               <p class="contact-item-label">GitHub</p>
@@ -1774,7 +1809,7 @@
 
           <a href="https://linkedin.com/in/adrmoralf" class="contact-item" target="_blank" rel="noopener">
             <span class="contact-item-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
             </span>
             <div>
               <p class="contact-item-label">LinkedIn</p>
@@ -1786,6 +1821,8 @@
       </div>
     </div>
   </section>
+
+  </main>
 
   <!-- ===================== FOOTER ===================== -->
   <footer>
@@ -1816,7 +1853,13 @@
     function runBoot() {
       const boot = document.getElementById('boot');
       const inner = document.getElementById('boot-inner');
-      if (reduced) { boot.classList.add('fade-out'); setTimeout(() => boot.remove(), 400); startHero(); return; }
+      if (reduced) {
+        boot.remove();
+        document.querySelector('.hero-eyebrow').textContent = document.querySelector('.hero-eyebrow').dataset.full;
+        document.querySelector('.hero-title').textContent = document.querySelector('.hero-title').dataset.full;
+        document.querySelectorAll('.section-label').forEach(label => { label.style.visibility = 'visible'; });
+        return;
+      }
       let i = 0;
       function nextLine() {
         if (i >= bootLines.length) {
@@ -1880,27 +1923,47 @@
     ───────────────────────────────────────────────────────────── */
     const filterBtns = document.querySelectorAll('.filter-btn');
     const cards = document.querySelectorAll('.project-card');
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
+    const resultCount = document.getElementById('project-results');
+    const validFilters = new Set(['all', 'embedded', 'hardware', 'software', 'ia']);
+    function applyProjectFilter(filter, updateUrl = true) {
+        if (!validFilters.has(filter)) filter = 'all';
         filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
+        filterBtns.forEach(b => {
+          const selected = b.dataset.filter === filter;
+          b.classList.toggle('active', selected);
+          b.setAttribute('aria-pressed', String(selected));
+        });
+        let visibleCount = 0;
         cards.forEach((card, i) => {
           // data-category admite varias categorías separadas por espacios
           const cats = (card.dataset.category || '').split(/\s+/);
           const match = (filter === 'all' || cats.includes(filter));
           if (match) {
+            visibleCount++;
             card.removeAttribute('data-hidden');
-            card.style.animation = 'none';
-            requestAnimationFrame(() => {
-              card.style.animation = `popIn 0.4s cubic-bezier(.2,.8,.2,1) ${i*60}ms both`;
-            });
+            if (!reduced) {
+              card.style.animation = 'none';
+              requestAnimationFrame(() => {
+                card.style.animation = `popIn 0.4s cubic-bezier(.2,.8,.2,1) ${i*60}ms both`;
+              });
+            }
           } else {
             card.setAttribute('data-hidden', 'true');
           }
         });
-      });
-    });
+        resultCount.textContent = `${visibleCount} ${visibleCount === 1 ? 'proyecto' : 'proyectos'}`;
+        if (updateUrl) {
+          try {
+            const url = new URL(window.location.href);
+            if (filter === 'all') url.searchParams.delete('categoria');
+            else url.searchParams.set('categoria', filter);
+            window.history.replaceState({}, '', url);
+          } catch { /* El archivo local puede abrirse mediante file://. */ }
+        }
+    }
+    filterBtns.forEach(btn => btn.addEventListener('click', () => applyProjectFilter(btn.dataset.filter)));
+    const initialFilter = new URLSearchParams(window.location.search).get('categoria') || 'all';
+    applyProjectFilter(initialFilter, false);
     // popIn keyframes injected dynamically (avoids editing style block)
     const kf = document.createElement('style');
     kf.textContent = `@keyframes popIn { from { opacity: 0; transform: translateY(12px) scale(0.97);} to { opacity: 1; transform: none;} }`;
@@ -1959,7 +2022,7 @@
         }
       });
     }, { threshold: 0.5 });
-    document.querySelectorAll('.section-label').forEach(l => labelObs.observe(l));
+    if (!reduced) document.querySelectorAll('.section-label').forEach(l => labelObs.observe(l));
 
     /* ─────────────────────────────────────────────────────────────
        ❾ PROJECT CARDS — 3D TILT
@@ -1987,7 +2050,12 @@
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           const id = '#' + entry.target.id;
-          navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+          navLinks.forEach(a => {
+            const active = a.getAttribute('href') === id;
+            a.classList.toggle('active', active);
+            if (active) a.setAttribute('aria-current', 'location');
+            else a.removeAttribute('aria-current');
+          });
         }
       });
     }, { rootMargin: '-40% 0px -55% 0px' });
